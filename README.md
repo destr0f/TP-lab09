@@ -1,39 +1,20 @@
-# TP-lab08
+# TP-lab09
 
-Лабораторная работа №8 по ТиМП.
+Лабораторная работа №9 по ТиМП.
 
 ## Описание
 
-Проект изучает Docker.
+Проект изучает GitHub Release.
 
-В Dockerfile собирается CMake-проект из предыдущей лабораторной работы.
+В проект добавлен workflow, который при создании git-тега собирает проект, создаёт архив-артефакт и публикует его в GitHub Release.
 
-Контейнер запускает приложение `demo`.
+## Release
 
-Приложение читает текст из stdin и пишет его в файл `log.txt`.
-
-## Сборка Docker-образа
+Для создания релиза используется тег:
 
 ```bash
-docker build -t logger .
+git tag -a v0.1.0.0 -m "lab09 release"
+git push origin main --tags
 ```
 
-## Запуск контейнера
-
-```bash
-mkdir -p logs
-docker run -i -v "$(pwd)/logs:/home/logs" logger
-```
-
-## Проверка результата
-
-```bash
-cat logs/log.txt
-```
-
-## Структура
-
-- `Dockerfile` — инструкция сборки Docker-образа
-- `.dockerignore` — исключения для Docker build context
-- `.github/workflows/docker.yml` — проверка сборки Docker-образа
-- `demo/` — приложение для записи логов
+После этого GitHub Actions создаёт release и загружает архив из папки `artifacts`.
